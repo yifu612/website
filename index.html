@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hausmann Immobilien – Ihr Zuhause in besten Händen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy:      #0d1b2a;
+      --navy-mid:  #1a2d45;
+      --navy-light:#243652;
+      --gold:      #c9a84c;
+      --gold-light:#e8c97a;
+      --gold-pale: #f5edd8;
+      --white:     #ffffff;
+      --off-white: #f7f5f0;
+      --text:      #1a2332;
+      --text-mid:  #4a5568;
+      --text-light:#718096;
+      --sep:       rgba(201,168,76,0.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(13,27,42,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      padding: 0 40px; height: 72px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 12px; text-decoration: none;
+    }
+    .logo-icon {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-icon svg { width: 22px; height: 22px; color: var(--navy); }
+    .logo-text { color: var(--white); }
+    .logo-text strong {
+      display: block; font-family: 'Playfair Display', serif;
+      font-size: 18px; font-weight: 700; letter-spacing: 0.3px;
+    }
+    .logo-text span {
+      font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gold); font-weight: 500;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 32px; list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.75); text-decoration: none;
+      font-size: 14px; font-weight: 500; letter-spacing: 0.3px;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-contact {
+      display: flex; align-items: center; gap: 6px;
+      color: var(--gold); font-size: 14px; font-weight: 600;
+      text-decoration: none; border: 1px solid var(--gold);
+      padding: 8px 18px; border-radius: 4px; transition: all .2s;
+    }
+    .nav-contact:hover { background: var(--gold); color: var(--navy); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #0d1b2a 0%, #1a2d45 45%, #0d2535 100%);
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding-top: 72px;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 20% 80%, rgba(13,37,53,0.6) 0%, transparent 60%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; opacity: 0.03;
+      background-image: linear-gradient(var(--gold) 1px, transparent 1px),
+                        linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-inner {
+      max-width: 1200px; margin: 0 auto; padding: 80px 40px;
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.3);
+      color: var(--gold); font-size: 12px; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 100px; margin-bottom: 24px;
+    }
+    .hero-badge::before { content: '◆'; font-size: 8px; }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 4vw, 58px);
+      font-weight: 700; line-height: 1.15;
+      color: var(--white); margin-bottom: 24px;
+    }
+    .hero h1 em { font-style: italic; color: var(--gold); }
+    .hero p {
+      font-size: 17px; line-height: 1.7; color: rgba(255,255,255,0.65);
+      margin-bottom: 40px; max-width: 440px;
+    }
+    .hero-cta {
+      display: flex; gap: 16px; flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--navy); font-weight: 700; font-size: 15px;
+      padding: 14px 32px; border-radius: 4px; text-decoration: none;
+      border: none; cursor: pointer; transition: all .2s; font-family: inherit;
+      letter-spacing: 0.3px;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.35); }
+    .btn-outline {
+      background: transparent; color: var(--white); font-weight: 500; font-size: 15px;
+      padding: 14px 32px; border-radius: 4px; text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.25); cursor: pointer; transition: all .2s;
+      font-family: inherit;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .hero-stats {
+      display: flex; gap: 40px; margin-top: 56px; padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .stat-item { }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px; font-weight: 700; color: var(--gold);
+    }
+    .stat-label { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 2px; letter-spacing: 0.5px; }
+
+    /* Hero right: property card preview */
+    .hero-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 16px; padding: 32px;
+      backdrop-filter: blur(8px);
+    }
+    .hero-card-title {
+      font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--gold); font-weight: 600; margin-bottom: 20px;
+    }
+    .mini-prop {
+      display: flex; align-items: center; gap: 16px;
+      padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .mini-prop:last-child { border-bottom: none; }
+    .mini-prop-icon {
+      width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+      background: rgba(201,168,76,0.12);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .mini-prop-icon svg { width: 22px; height: 22px; color: var(--gold); }
+    .mini-prop-info { flex: 1; }
+    .mini-prop-name { color: var(--white); font-size: 14px; font-weight: 600; }
+    .mini-prop-loc { color: rgba(255,255,255,0.45); font-size: 12px; margin-top: 2px; }
+    .mini-prop-price {
+      color: var(--gold); font-weight: 700; font-size: 15px; white-space: nowrap;
+    }
+
+    /* ── PROPERTIES SECTION ── */
+    .section { padding: 100px 40px; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 60px; }
+    .section-label {
+      font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gold); font-weight: 600; margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 3vw, 42px); font-weight: 700;
+      color: var(--navy); line-height: 1.2;
+    }
+    .section-sub {
+      font-size: 16px; color: var(--text-mid); margin-top: 16px; max-width: 480px; margin-left: auto; margin-right: auto;
+    }
+
+    .properties-bg { background: var(--off-white); }
+    .props-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+    }
+    .prop-card {
+      background: var(--white); border-radius: 12px; overflow: hidden;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.07); transition: all .3s;
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+    .prop-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+    .prop-img {
+      height: 200px;
+      background: linear-gradient(135deg, var(--navy-mid) 0%, var(--navy-light) 100%);
+      position: relative; overflow: hidden;
+    }
+    .prop-img img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform .5s ease;
+    }
+    .prop-card:hover .prop-img img { transform: scale(1.05); }
+    .prop-badge {
+      position: absolute; top: 14px; left: 14px;
+      background: var(--gold); color: var(--navy);
+      font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+      padding: 4px 10px; border-radius: 4px;
+    }
+    .prop-badge.available { background: #22c55e; color: white; }
+    .prop-body { padding: 22px; }
+    .prop-name { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 600; color: var(--navy); }
+    .prop-loc { color: var(--text-light); font-size: 13px; margin-top: 4px; display: flex; align-items: center; gap: 4px; }
+    .prop-divider { height: 1px; background: var(--off-white); margin: 16px 0; }
+    .prop-meta { display: flex; gap: 20px; }
+    .prop-meta-item { display: flex; flex-direction: column; }
+    .prop-meta-val { font-weight: 700; font-size: 15px; color: var(--navy); }
+    .prop-meta-key { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+    .prop-price { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--gold); margin-top: 16px; }
+    .prop-price span { font-size: 13px; font-family: 'Inter', sans-serif; font-weight: 400; color: var(--text-light); }
+    .prop-cta {
+      display: block; width: 100%; margin-top: 18px; padding: 12px;
+      background: var(--navy); color: var(--white); text-align: center;
+      border-radius: 6px; font-size: 14px; font-weight: 600;
+      border: none; cursor: pointer; transition: all .2s; font-family: inherit;
+    }
+    .prop-cta:hover { background: var(--navy-light); }
+
+    /* ── SERVICES ── */
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+    }
+    .service-card {
+      padding: 36px 28px; border-radius: 12px;
+      border: 1px solid rgba(201,168,76,0.15);
+      transition: all .3s;
+    }
+    .service-card:hover {
+      border-color: var(--gold); background: var(--gold-pale);
+      transform: translateY(-4px);
+    }
+    .service-icon {
+      width: 56px; height: 56px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+    .service-icon svg { width: 28px; height: 28px; color: var(--gold); }
+    .service-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 600; color: var(--navy); margin-bottom: 12px; }
+    .service-text { font-size: 15px; line-height: 1.7; color: var(--text-mid); }
+
+    /* ── ABOUT ── */
+    .about-bg {
+      background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 100%);
+    }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .about-label { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 14px; }
+    .about-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 3vw, 40px); font-weight: 700;
+      color: var(--white); line-height: 1.25; margin-bottom: 24px;
+    }
+    .about-text { font-size: 16px; line-height: 1.8; color: rgba(255,255,255,0.65); margin-bottom: 16px; }
+    .about-values { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
+    .about-value { display: flex; align-items: flex-start; gap: 14px; }
+    .about-value-dot {
+      width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; margin-top: 2px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; color: var(--navy); font-weight: 700;
+    }
+    .about-value-text strong { color: var(--white); font-size: 15px; }
+    .about-value-text p { color: rgba(255,255,255,0.5); font-size: 13px; margin-top: 2px; }
+    .about-right {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    }
+    .about-stat-card {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 12px; padding: 28px 24px;
+    }
+    .about-stat-num {
+      font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 700; color: var(--gold);
+    }
+    .about-stat-label { color: rgba(255,255,255,0.5); font-size: 13px; margin-top: 4px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #080f18; padding: 60px 40px 32px;
+      border-top: 1px solid rgba(201,168,76,0.15);
+    }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 48px;
+    }
+    .footer-brand p { color: rgba(255,255,255,0.4); font-size: 14px; line-height: 1.7; margin-top: 16px; max-width: 260px; }
+    .footer-col-title { color: var(--gold); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; margin-bottom: 16px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 14px; transition: color .2s; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-contact-item { display: flex; gap: 10px; margin-bottom: 12px; }
+    .footer-contact-item span:first-child { color: var(--gold); font-size: 14px; }
+    .footer-contact-item span:last-child { color: rgba(255,255,255,0.5); font-size: 14px; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06); padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-bottom p { color: rgba(255,255,255,0.25); font-size: 13px; }
+
+    /* ── CHAT WIDGET ── */
+    .chat-fab {
+      position: fixed; bottom: 28px; right: 28px; z-index: 500;
+      width: 62px; height: 62px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border: none; cursor: pointer; box-shadow: 0 6px 24px rgba(201,168,76,0.45);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--navy); transition: all .25s;
+    }
+    .chat-fab svg { width: 28px; height: 28px; }
+    .chat-fab:hover { transform: scale(1.08); box-shadow: 0 10px 32px rgba(201,168,76,0.55); }
+    .chat-fab.open { background: linear-gradient(135deg, #4a5568, #2d3748); }
+    .chat-badge {
+      position: absolute; top: -2px; right: -2px;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: #ef4444; color: white; font-size: 10px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid white;
+    }
+
+    .chat-window {
+      position: fixed; bottom: 104px; right: 28px; z-index: 499;
+      width: 380px; height: 560px;
+      background: var(--white); border-radius: 20px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.2), 0 0 0 1px rgba(0,0,0,0.06);
+      display: flex; flex-direction: column; overflow: hidden;
+      transform: scale(0.85) translateY(20px); transform-origin: bottom right;
+      opacity: 0; pointer-events: none;
+      transition: all .25s cubic-bezier(.34,1.3,.64,1);
+    }
+    .chat-window.open {
+      transform: scale(1) translateY(0);
+      opacity: 1; pointer-events: all;
+    }
+
+    .chat-head {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      padding: 18px 20px; flex-shrink: 0;
+    }
+    .chat-head-top {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .chat-avatar {
+      width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      display: flex; align-items: center; justify-content: center; color: var(--navy);
+    }
+    .chat-avatar svg { width: 22px; height: 22px; }
+    .chat-head-info { flex: 1; }
+    .chat-head-name { color: var(--white); font-weight: 700; font-size: 15px; }
+    .chat-head-status { color: rgba(255,255,255,0.5); font-size: 12px; margin-top: 2px; display: flex; align-items: center; gap: 5px; }
+    .status-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #22c55e;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; } 50% { opacity: 0.4; }
+    }
+    .chat-head-sub {
+      margin-top: 10px;
+      font-size: 12px; color: rgba(255,255,255,0.4);
+    }
+
+    .chat-body {
+      flex: 1; overflow-y: auto; padding: 20px 16px;
+      display: flex; flex-direction: column; gap: 12px;
+      background: #f9f9fb;
+    }
+    .chat-body::-webkit-scrollbar { width: 4px; }
+    .chat-body::-webkit-scrollbar-track { background: transparent; }
+    .chat-body::-webkit-scrollbar-thumb { background: #ddd; border-radius: 4px; }
+
+    .msg { display: flex; flex-direction: column; max-width: 86%; gap: 4px; }
+    .msg.bot { align-self: flex-start; }
+    .msg.user { align-self: flex-end; }
+
+    .msg-bubble {
+      padding: 11px 15px; border-radius: 18px; font-size: 14px; line-height: 1.55;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    .msg.bot .msg-bubble {
+      background: var(--white); color: var(--text);
+      border-radius: 4px 18px 18px 18px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+    }
+    .msg.user .msg-bubble {
+      background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+      color: var(--white);
+      border-radius: 18px 18px 4px 18px;
+    }
+    .msg-time { font-size: 11px; color: #aaa; padding: 0 4px; }
+    .msg.user .msg-time { text-align: right; }
+
+    /* Typing indicator */
+    .typing { display: flex; align-items: center; gap: 5px; padding: 12px 14px; }
+    .typing span {
+      width: 7px; height: 7px; border-radius: 50%; background: #bbb;
+      animation: bounce .9s infinite;
+    }
+    .typing span:nth-child(2) { animation-delay: .15s; }
+    .typing span:nth-child(3) { animation-delay: .3s; }
+    @keyframes bounce {
+      0%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-7px); }
+    }
+
+    .chat-foot {
+      padding: 12px 14px; border-top: 1px solid #eee; background: var(--white);
+      display: flex; gap: 10px; align-items: flex-end; flex-shrink: 0;
+    }
+    .chat-input {
+      flex: 1; border: 1.5px solid #e5e7eb; border-radius: 24px;
+      padding: 10px 16px; font-size: 14px; font-family: inherit;
+      resize: none; outline: none; max-height: 100px; line-height: 1.4;
+      transition: border-color .2s; background: #fafafa;
+    }
+    .chat-input:focus { border-color: var(--navy-light); background: white; }
+    .send-btn {
+      width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+      border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      color: white; transition: all .2s;
+    }
+    .send-btn svg { width: 17px; height: 17px; }
+    .send-btn:hover { background: var(--gold); transform: scale(1.08); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+      .hero-card { display: none; }
+      .props-grid { grid-template-columns: 1fr 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .chat-window { width: calc(100vw - 32px); right: 16px; }
+    }
+    @media (max-width: 600px) {
+      .nav-inner { padding: 0 20px; }
+      .hero-inner { padding: 60px 20px; }
+      .section { padding: 70px 20px; }
+      .props-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 24px; }
+      footer { padding: 48px 20px 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="22" x2="6" y2="11"/><line x1="18" y1="22" x2="18" y2="11"/><polygon points="2 11 12 2 22 11"/><line x1="10" y1="22" x2="10" y2="11"/><line x1="14" y1="22" x2="14" y2="11"/></svg></div>
+      <div class="logo-text">
+        <strong>Hausmann Immobilien</strong>
+        <span>Seit 1998</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#angebote">Angebote</a></li>
+      <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#ueber-uns">Über uns</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <a href="tel:+498912345678" class="nav-contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.38 2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> +49 89 123 456 78</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">Ihr vertrauensvoller Partner</div>
+      <h1>Ihr Zuhause.<br><em>In besten Händen.</em></h1>
+      <p>Seit über 25 Jahren vermitteln wir Immobilien in München mit Leidenschaft, Kompetenz und persönlichem Engagement. Ihr Traum beginnt hier.</p>
+      <div class="hero-cta">
+        <button class="btn-primary" onclick="openChat(); sendQuick('Wohnungen anzeigen')">Objekte entdecken</button>
+        <button class="btn-outline" onclick="openChat(); sendQuick('Besichtigung vereinbaren')">Besichtigung anfragen</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">25+</div>
+          <div class="stat-label">Jahre Erfahrung</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">1.200+</div>
+          <div class="stat-label">Vermittelte Objekte</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">98%</div>
+          <div class="stat-label">Zufriedene Kunden</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-title">Aktuelle Angebote</div>
+      <div class="mini-prop">
+        <div class="mini-prop-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <div class="mini-prop-info">
+          <div class="mini-prop-name">2-Zimmer Wohnung</div>
+          <div class="mini-prop-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;flex-shrink:0"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Schwabing-West</div>
+        </div>
+        <div class="mini-prop-price">1.450 €</div>
+      </div>
+      <div class="mini-prop">
+        <div class="mini-prop-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M8 10h.01M16 10h.01M8 14h.01M16 14h.01"/></svg></div>
+        <div class="mini-prop-info">
+          <div class="mini-prop-name">3-Zimmer Wohnung</div>
+          <div class="mini-prop-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;flex-shrink:0"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Maxvorstadt</div>
+        </div>
+        <div class="mini-prop-price">1.850 €</div>
+      </div>
+      <div class="mini-prop">
+        <div class="mini-prop-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V11l5-7h8l5 7v11"/><path d="M9 22v-5h6v5"/><path d="M12 3v2"/><path d="M3 22h18"/></svg></div>
+        <div class="mini-prop-info">
+          <div class="mini-prop-name">4-Zimmer Penthouse</div>
+          <div class="mini-prop-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;flex-shrink:0"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Bogenhausen</div>
+        </div>
+        <div class="mini-prop-price">2.800 €</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROPERTIES ── -->
+<section class="section properties-bg" id="angebote">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">Aktuelle Objekte</div>
+      <h2 class="section-title">Unsere Immobilien in München</h2>
+      <p class="section-sub">Handverlesene Objekte in erstklassigen Lagen — für jeden Bedarf die passende Wohnung.</p>
+    </div>
+    <div class="props-grid">
+
+      <div class="prop-card">
+        <div class="prop-img">
+          <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&h=400&q=80" alt="1-Zimmer Apartment Neuhausen">
+          <div class="prop-badge available">Sofort frei</div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-name">1-Zimmer Apartment</div>
+          <div class="prop-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;flex-shrink:0"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Neuhausen-Nymphenburg</div>
+          <div class="prop-divider"></div>
+          <div class="prop-meta">
+            <div class="prop-meta-item"><span class="prop-meta-val">38 m²</span><span class="prop-meta-key">Fläche</span></div>
+            <div class="prop-meta-item"><span class="prop-meta-val">1 Zi.</span><span class="prop-meta-key">Zimmer</span></div>
+            <div class="prop-meta-item"><span class="prop-meta-val">2. OG</span><span class="prop-meta-key">Etage</span></div>
+          </div>
+          <div class="prop-price">950 € <span>/ Monat Kaltmiete</span></div>
+          <button class="prop-cta" onclick="openChat(); sendQuick('Besichtigung für 1-Zimmer Apartment in Neuhausen')">Besichtigung anfragen</button>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-img">
+          <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=600&h=400&q=80" alt="2-Zimmer Wohnung Au-Haidhausen">
+          <div class="prop-badge available">Sofort frei</div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-name">2-Zimmer Wohnung</div>
+          <div class="prop-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;flex-shrink:0"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Au-Haidhausen</div>
+          <div class="prop-divider"></div>
+          <div class="prop-meta">
+            <div class="prop-meta-item"><span class="prop-meta-val">72 m²</span><span class="prop-meta-key">Fläche</span></div>
+            <div class="prop-meta-item"><span class="prop-meta-val">2 Zi.</span><span class="prop-meta-key">Zimmer</span></div>
+            <div class="prop-meta-item"><span class="prop-meta-val">1. OG</span><span class="prop-meta-key">Etage</span></div>
+          </div>
+          <div class="prop-price">1.600 € <span>/ Monat Kaltmiete</span></div>
+          <button class="prop-cta" onclick="openChat(); sendQuick('Besichtigung für 2-Zimmer Wohnung in Au-Haidhausen')">Besichtigung anfragen</button>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-img">
+          <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=600&h=400&q=80" alt="3-Zimmer Wohnung Maxvorstadt">
+          <div class="prop-badge">Ab 01.06.2026</div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-name">3-Zimmer Wohnung</div>
+          <div class="prop-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;flex-shrink:0"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Maxvorstadt</div>
+          <div class="prop-divider"></div>
+          <div class="prop-meta">
+            <div class="prop-meta-item"><span class="prop-meta-val">85 m²</span><span class="prop-meta-key">Fläche</span></div>
+            <div class="prop-meta-item"><span class="prop-meta-val">3 Zi.</span><span class="prop-meta-key">Zimmer</span></div>
+            <div class="prop-meta-item"><span class="prop-meta-val">4. OG</span><span class="prop-meta-key">Etage</span></div>
+          </div>
+          <div class="prop-price">1.850 € <span>/ Monat Kaltmiete</span></div>
+          <button class="prop-cta" onclick="openChat(); sendQuick('Besichtigung für 3-Zimmer Wohnung in Maxvorstadt')">Besichtigung anfragen</button>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-img">
+          <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=600&h=400&q=80" alt="2-Zimmer Altbau Schwabing">
+          <div class="prop-badge available">Sofort frei</div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-name">2-Zimmer Altbau</div>
+          <div class="prop-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;flex-shrink:0"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Schwabing-West</div>
+          <div class="prop-divider"></div>
+          <div class="prop-meta">
+            <div class="prop-meta-item"><span class="prop-meta-val">65 m²</span><span class="prop-meta-key">Fläche</span></div>
+            <div class="prop-meta-item"><span class="prop-meta-val">2 Zi.</span><span class="prop-meta-key">Zimmer</span></div>
+            <div class="prop-meta-item"><span class="prop-meta-val">3. OG</span><span class="prop-meta-key">Etage</span></div>
+          </div>
+          <div class="prop-price">1.450 € <span>/ Monat Kaltmiete</span></div>
+          <button class="prop-cta" onclick="openChat(); sendQuick('Besichtigung für 2-Zimmer Altbau in Schwabing')">Besichtigung anfragen</button>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-img">
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&h=400&q=80" alt="4-Zimmer Penthouse Bogenhausen">
+          <div class="prop-badge available">Sofort frei</div>
+        </div>
+        <div class="prop-body">
+          <div class="prop-name">4-Zimmer Penthouse</div>
+          <div class="prop-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;flex-shrink:0"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Bogenhausen</div>
+          <div class="prop-divider"></div>
+          <div class="prop-meta">
+            <div class="prop-meta-item"><span class="prop-meta-val">120 m²</span><span class="prop-meta-key">Fläche</span></div>
+            <div class="prop-meta-item"><span class="prop-meta-val">4 Zi.</span><span class="prop-meta-key">Zimmer</span></div>
+            <div class="prop-meta-item"><span class="prop-meta-val">5. OG</span><span class="prop-meta-key">Etage</span></div>
+          </div>
+          <div class="prop-price">2.800 € <span>/ Monat Kaltmiete</span></div>
+          <button class="prop-cta" onclick="openChat(); sendQuick('Besichtigung für Penthouse in Bogenhausen')">Besichtigung anfragen</button>
+        </div>
+      </div>
+
+      <div class="prop-card" style="background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%); display: flex; align-items: center; justify-content: center; text-align: center; padding: 40px; cursor: pointer;" onclick="openChat()">
+        <div>
+          <div style="margin-bottom: 16px;"><svg viewBox="0 0 24 24" fill="none" stroke="rgba(201,168,76,0.7)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:48px;height:48px"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div style="color: var(--gold); font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 600; margin-bottom: 12px;">Nichts Passendes dabei?</div>
+          <div style="color: rgba(255,255,255,0.55); font-size: 14px; line-height: 1.6; margin-bottom: 20px;">Sprechen Sie mit unserem Assistenten — wir finden das perfekte Objekt für Sie.</div>
+          <button class="btn-primary" style="font-size: 14px; padding: 11px 24px;">Jetzt beraten lassen</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section class="section" id="leistungen">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">Unsere Leistungen</div>
+      <h2 class="section-title">Rundum-Service für Ihre Immobilie</h2>
+      <p class="section-sub">Von der ersten Beratung bis zur Schlüsselübergabe begleiten wir Sie persönlich.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+        <div class="service-title">Vermietung</div>
+        <div class="service-text">Wir vermitteln Ihnen die passende Mietwohnung in München — schnell, unkompliziert und zu fairen Konditionen. Persönliche Beratung inklusive.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l4 4-4 4"/><path d="M20 7H4"/><path d="M8 21l-4-4 4-4"/><path d="M4 17h16"/></svg></div>
+        <div class="service-title">Kauf & Verkauf</div>
+        <div class="service-text">Ob Eigentumswohnung oder Mehrfamilienhaus: Unser Expertenteam begleitet Sie durch den gesamten Kauf- oder Verkaufsprozess.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+        <div class="service-title">Immobilienverwaltung</div>
+        <div class="service-text">Wir verwalten Ihre Liegenschaft professionell — von der Mieterbetreuung bis zur Instandhaltung. Sorgenfreies Eigentum.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section class="section about-bg" id="ueber-uns">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div>
+        <div class="about-label">Über uns</div>
+        <h2 class="about-title">Münchens Immobilientreuhänder seit 1998</h2>
+        <p class="about-text">Hausmann Immobilien wurde 1998 von Gerhard Hausmann gegründet — mit einer einfachen Vision: Immobilien mit Herz und Handschlag vermitteln. Heute führt sein Sohn Markus Hausmann das Unternehmen in zweiter Generation.</p>
+        <p class="about-text">Was uns auszeichnet: Wir kennen München wie unsere Westentasche, pflegen echte Beziehungen zu unseren Kunden und stehen für Transparenz, Verlässlichkeit und persönliches Engagement.</p>
+        <div class="about-values">
+          <div class="about-value">
+            <div class="about-value-dot"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="about-value-text"><strong>Persönliche Betreuung</strong><p>Ihr direkter Ansprechpartner von Anfang bis Ende</p></div>
+          </div>
+          <div class="about-value">
+            <div class="about-value-dot"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="about-value-text"><strong>Lokale Expertise</strong><p>25 Jahre Marktkenntnisse in München und Umgebung</p></div>
+          </div>
+          <div class="about-value">
+            <div class="about-value-dot"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="about-value-text"><strong>Volle Transparenz</strong><p>Klare Konditionen, keine versteckten Kosten</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="about-right">
+        <div class="about-stat-card">
+          <div class="about-stat-num">1998</div>
+          <div class="about-stat-label">Gründungsjahr</div>
+        </div>
+        <div class="about-stat-card">
+          <div class="about-stat-num">1.200+</div>
+          <div class="about-stat-label">Vermittelte Objekte</div>
+        </div>
+        <div class="about-stat-card">
+          <div class="about-stat-num">4,9 <svg viewBox="0 0 24 24" fill="var(--gold)" stroke="none" style="width:18px;height:18px;vertical-align:middle;margin-top:-2px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+          <div class="about-stat-label">Kundenbewertung</div>
+        </div>
+        <div class="about-stat-card">
+          <div class="about-stat-num">12</div>
+          <div class="about-stat-label">Mitarbeiter</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer id="kontakt">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="22" x2="6" y2="11"/><line x1="18" y1="22" x2="18" y2="11"/><polygon points="2 11 12 2 22 11"/><line x1="10" y1="22" x2="10" y2="11"/><line x1="14" y1="22" x2="14" y2="11"/></svg></div>
+          <div class="logo-text">
+            <strong>Hausmann Immobilien</strong>
+            <span>Seit 1998</span>
+          </div>
+        </a>
+        <p>Ihr vertrauensvoller Immobilienpartner in München. Persönlich, kompetent und zuverlässig seit über 25 Jahren.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="#angebote">Angebote</a></li>
+          <li><a href="#leistungen">Leistungen</a></li>
+          <li><a href="#ueber-uns">Über uns</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Öffnungszeiten</div>
+        <ul class="footer-links">
+          <li><a>Mo – Fr: 9:00 – 18:00</a></li>
+          <li><a>Samstag: 10:00 – 14:00</a></li>
+          <li><a>Sonntag: geschlossen</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Kontakt</div>
+        <div class="footer-contact-item"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span>Leopoldstraße 42<br>80802 München</span></div>
+        <div class="footer-contact-item"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.38 2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span>+49 89 123 456 78</span></div>
+        <div class="footer-contact-item"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span><span>info@hausmann-immo.de</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Hausmann Immobilien GmbH. Alle Rechte vorbehalten.</p>
+      <p>Impressum · Datenschutz · AGB</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ── CHAT WIDGET ── -->
+<button class="chat-fab" id="chatFab" onclick="toggleChat()">
+  <span id="fabIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+  <div class="chat-badge" id="chatBadge">1</div>
+</button>
+
+<div class="chat-window" id="chatWindow">
+  <div class="chat-head">
+    <div class="chat-head-top">
+      <div class="chat-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="22" x2="6" y2="11"/><line x1="18" y1="22" x2="18" y2="11"/><polygon points="2 11 12 2 22 11"/><line x1="10" y1="22" x2="10" y2="11"/><line x1="14" y1="22" x2="14" y2="11"/></svg></div>
+      <div class="chat-head-info">
+        <div class="chat-head-name">Hausmann Assistent</div>
+        <div class="chat-head-status"><span class="status-dot"></span>Online · antwortet sofort</div>
+      </div>
+    </div>
+    <div class="chat-head-sub">Hausmann Immobilien · München</div>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-foot">
+    <textarea class="chat-input" id="chatInput" placeholder="Nachricht schreiben…" rows="1"
+      onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage()}"
+      oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,100)+'px'"></textarea>
+    <button class="send-btn" onclick="sendMessage()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+  </div>
+</div>
+
+<script>
+const SERVER = 'http://localhost:8765';
+
+// ── STATE ─────────────────────────────────────────────────────────────────
+let chatOpen = false;
+let isResponding = false;
+let conversationHistory = [];
+
+// ── CHAT OPEN/CLOSE ───────────────────────────────────────────────────────
+function toggleChat() { chatOpen ? closeChat() : openChat(); }
+const SVG_CHAT = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`;
+const SVG_CLOSE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+
+function openChat() {
+  chatOpen = true;
+  document.getElementById('chatWindow').classList.add('open');
+  document.getElementById('chatFab').classList.add('open');
+  document.getElementById('fabIcon').innerHTML = SVG_CLOSE;
+  document.getElementById('chatBadge').style.display = 'none';
+  setTimeout(() => document.getElementById('chatInput').focus(), 300);
+}
+function closeChat() {
+  chatOpen = false;
+  document.getElementById('chatWindow').classList.remove('open');
+  document.getElementById('chatFab').classList.remove('open');
+  document.getElementById('fabIcon').innerHTML = SVG_CHAT;
+}
+
+// ── RENDER ────────────────────────────────────────────────────────────────
+function now() {
+  return new Date().toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'});
+}
+
+function addMsg(text, role) {
+  const body = document.getElementById('chatBody');
+  const wrap = document.createElement('div');
+  wrap.className = 'msg ' + role;
+  const bubble = document.createElement('div');
+  bubble.className = 'msg-bubble';
+  bubble.textContent = text;
+  const time = document.createElement('div');
+  time.className = 'msg-time';
+  time.textContent = now();
+  wrap.appendChild(bubble);
+  wrap.appendChild(time);
+  body.appendChild(wrap);
+  body.scrollTop = body.scrollHeight;
+  return bubble;
+}
+
+// ── SEND ──────────────────────────────────────────────────────────────────
+function sendQuick(text) {
+  openChat();
+  setTimeout(() => { addMsg(text, 'user'); callServer(text); }, 350);
+}
+
+function sendMessage() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text || isResponding) return;
+  input.value = '';
+  input.style.height = 'auto';
+  addMsg(text, 'user');
+  callServer(text);
+}
+
+// ── SERVER-CALL (STREAMING SSE) ───────────────────────────────────────────
+async function callServer(userText) {
+  isResponding = true;
+  conversationHistory.push({ role: 'user', content: userText });
+
+  const chatBody = document.getElementById('chatBody');
+
+  // Tipp-Indikator anzeigen
+  const typingEl = document.createElement('div');
+  typingEl.className = 'msg bot';
+  typingEl.innerHTML = '<div class="msg-bubble typing"><span></span><span></span><span></span></div>';
+  chatBody.appendChild(typingEl);
+  chatBody.scrollTop = chatBody.scrollHeight;
+
+  try {
+    const res = await fetch(`${SERVER}/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: conversationHistory })
+    });
+
+    if (!res.ok) {
+      throw new Error(`Server-Fehler ${res.status}`);
+    }
+
+    // Tipp-Indikator durch echte Blase ersetzen
+    typingEl.remove();
+    const wrap = document.createElement('div');
+    wrap.className = 'msg bot';
+    const bubble = document.createElement('div');
+    bubble.className = 'msg-bubble';
+    const timeEl = document.createElement('div');
+    timeEl.className = 'msg-time';
+    timeEl.textContent = now();
+    wrap.appendChild(bubble);
+    wrap.appendChild(timeEl);
+    chatBody.appendChild(wrap);
+
+    // SSE-Stream lesen
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let fullText = '';
+    let buffer = '';
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split('\n');
+      buffer = lines.pop();
+      for (const line of lines) {
+        if (!line.startsWith('data: ')) continue;
+        const data = line.slice(6).trim();
+        if (data === '[DONE]') continue;
+        try {
+          const evt = JSON.parse(data);
+          if (evt.error) {
+            bubble.textContent = '⚠️ ' + evt.error;
+            conversationHistory.pop();
+            isResponding = false;
+            return;
+          }
+          if (evt.text) {
+            fullText += evt.text;
+            bubble.textContent = fullText;
+            chatBody.scrollTop = chatBody.scrollHeight;
+          }
+        } catch { /* JSON-Parse-Fehler ignorieren */ }
+      }
+    }
+
+    if (fullText) {
+      conversationHistory.push({ role: 'assistant', content: fullText });
+    }
+
+  } catch (err) {
+    typingEl.remove();
+    const msg = err.message.includes('fetch')
+      ? '⚠️ Server nicht erreichbar. Bitte starte server.py und lade die Seite neu.'
+      : '⚠️ ' + err.message;
+    addMsg(msg, 'bot');
+    conversationHistory.pop();
+  }
+
+  isResponding = false;
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    addMsg('Guten Tag! Willkommen bei Hausmann Immobilien. 🏠\n\nIch bin Ihr KI-Assistent und helfe Ihnen gerne bei Fragen zu unseren Objekten, Besichtigungsterminen oder der Firma. Einfach losschreiben!', 'bot');
+  }, 800);
+});
+</script>
+
+</body>
+</html>
